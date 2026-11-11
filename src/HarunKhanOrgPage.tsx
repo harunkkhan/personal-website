@@ -5,9 +5,10 @@ import { loadViews } from "./views";
 
 const CAP_HEIGHT = 0.65;
 
-type LogoSpec = { src: string; ratio: number; size: number; top?: number };
+type LogoSpec = { src: string; ratio: number; size: number; top?: number; left?: number };
 
-const logos: Record<"gaia" | "sailfish" | "haladir" | "sec" | "leidos" | "patriothacks", LogoSpec> = {
+const logos: Record<"drums" | "gaia" | "sailfish" | "haladir" | "sec" | "leidos" | "patriothacks", LogoSpec> = {
+  drums: { src: "/logos/drums.png", ratio: 1, size: 1, left: 0.15 },
   gaia: { src: "/logos/gaia.png", ratio: 1, size: 1 },
   sailfish: { src: "/logos/sailfish.svg", ratio: 1, size: 1 },
   haladir: { src: "/logos/haladir.png", ratio: 0.85, size: CAP_HEIGHT, top: CAP_HEIGHT },
@@ -26,11 +27,11 @@ const socials = [
 ];
 
 function Logo({ name }: { name: keyof typeof logos }) {
-  const { src, ratio, size, top } = logos[name];
+  const { src, ratio, size, top, left } = logos[name];
   return (
     <span
       className="logo"
-      style={{ width: `${ratio * size}em`, height: `${size}em`, verticalAlign: top === undefined ? undefined : `${top - size}em`, maskImage: `url(${src})`, WebkitMaskImage: `url(${src})` }}
+      style={{ marginLeft: left === undefined ? undefined : `${left}em`, width: `${ratio * size}em`, height: `${size}em`, verticalAlign: top === undefined ? undefined : `${top - size}em`, maskImage: `url(${src})`, WebkitMaskImage: `url(${src})` }}
       aria-hidden="true"
     />
   );
@@ -115,13 +116,17 @@ export default function HarunKhanOrgPage() {
         </p>
 
         <p>
-          I'm currently working on{" "}
-          <Company name="gaia" href="https://gaiasciences.co">
-            Gaia Sciences
-          </Company>{" "}
-          and{" "}
+          I'm currently building{" "}
+          <Company name="drums" href="https://drums.run">
+            Drums
+          </Company>
+          . I've previously built{" "}
           <Company name="sailfish" href="https://sail.fish">
             Sailfish
+          </Company>{" "}
+          and{" "}
+          <Company name="gaia" href="https://gaiasciences.co">
+            Gaia Sciences
           </Company>
           .
         </p>
@@ -151,6 +156,13 @@ export default function HarunKhanOrgPage() {
                       Air Quality Index Prediction in Mega Cities with Deep Learning
                     </a>
                   </span>
+                </span>
+                <span className="para">
+                  I'm also a nominee of{" "}
+                  <a href="https://sigmaxi.org" target="_blank" rel="noopener noreferrer">
+                    Sigma Xi
+                  </a>
+                  , the Scientific Research Honor Society.
                 </span>
               </>
             }
