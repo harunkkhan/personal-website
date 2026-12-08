@@ -7,9 +7,8 @@ const CAP_HEIGHT = 0.65;
 
 type LogoSpec = { src: string; ratio: number; size: number; top?: number; left?: number };
 
-const logos: Record<"drums" | "gaia" | "sailfish" | "haladir" | "sec" | "leidos" | "patriothacks", LogoSpec> = {
+const logos: Record<"drums" | "sailfish" | "haladir" | "sec" | "leidos" | "patriothacks", LogoSpec> = {
   drums: { src: "/logos/drums.png", ratio: 1, size: 1, left: 0.15 },
-  gaia: { src: "/logos/gaia.png", ratio: 1, size: 1 },
   sailfish: { src: "/logos/sailfish.svg", ratio: 1, size: 1 },
   haladir: { src: "/logos/haladir.png", ratio: 0.85, size: CAP_HEIGHT, top: CAP_HEIGHT },
   sec: { src: "/logos/sec.svg", ratio: 1, size: 1 },
@@ -123,10 +122,6 @@ export default function HarunKhanOrgPage() {
           . I've previously built{" "}
           <Company name="sailfish" href="https://sail.fish">
             Sailfish
-          </Company>{" "}
-          and{" "}
-          <Company name="gaia" href="https://gaiasciences.co">
-            Gaia Sciences
           </Company>
           .
         </p>
